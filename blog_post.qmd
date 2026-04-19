@@ -1,0 +1,78 @@
+---
+title: "Americans Are Less Happy Than They Used to Be"
+subtitle: "And still haven't recovered"
+date: "2026-04-19"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    fig-cap-location: bottom
+    theme: cosmo
+execute:
+  echo: false
+---
+
+Something has gone wrong with American happiness, and it happened before COVID.
+
+Across multiple surveys, multiple question wordings, and multiple ways of measuring wellbeing, the picture is consistent: Americans report lower life satisfaction today than they did a decade ago, lower than they did in 2000, and for some measures lower than any point on record. COVID made it worse. The recovery has been partial at best. And Americans' expectations for the future have fallen alongside their assessments of the present.
+
+This post documents that decline using data from the General Social Survey (GSS), the World Happiness Report, and Gallup's wellbeing tracking. The three datasets measure happiness and life satisfaction in different ways and draw on different methodologies. The fact that they tell the same story is the point.
+
+## How happiness is measured
+
+These analyses draw on three data sources, each asking slightly different questions.
+
+The **General Social Survey** has asked Americans the same question since 1972: *"Taken all together, how would you say things are these days — would you say that you are very happy, pretty happy, or not too happy?"* Because this question has been asked for over fifty years with consistent wording, it provides the longest window into US happiness trends available. The GSS also asks a second question — `goodlife` — about whether respondents expect their standard of living to improve, providing a measure of future optimism.
+
+The **World Happiness Report** uses the Cantril ladder, asking respondents to rate their current life on a scale from 0 (worst possible life) to 10 (best possible life). These are three-year rolling averages and are the basis for the annual country rankings.
+
+**Gallup's wellbeing index** asks Americans to rate both their current life and their anticipated life in five years on the same 0–10 Cantril ladder, then reports the share rating each as high (7 or above for current life; 8 or above for anticipated life).
+
+## Current happiness: two scales, one trend
+
+The first chart plots two measures of current life satisfaction since the early 1970s: the GSS happiness score (constructed by assigning 9 to "very happy," 6 to "pretty happy," and 3 to "not too happy," then taking the weighted average) and the US life evaluation score from the World Happiness Report, where available.
+
+![GSS weighted happiness score and World Happiness Report US life evaluation, 1972–2025. Both series are on a 0–10 scale.](output/us_happiness_trends.png)
+
+The long-run GSS trend is a slow, uneven decline. Average happiness in the early surveys — roughly 6.7 on a 9-point effective scale — eroded to around 6.5 by the 2010s, not a dramatic shift but a persistent one. Then COVID hit. The 2021 GSS recorded the lowest happiness score in the survey's history, and by 2024 the series had only partially recovered, remaining well below its pre-pandemic level.
+
+The World Happiness Report series, which only extends back to 2011, confirms the same pattern over its shorter window: a slide from around 7.1 in the early 2010s to the low 6.8s by the late 2010s, then a further drop and no meaningful recovery since.
+
+## The share reporting high current wellbeing
+
+A different way to look at the same data is to ask not "what is the average happiness level?" but "what share of people report being genuinely happy?" The second chart plots two such measures on a shared percentage axis.
+
+![Share of Americans reporting high current wellbeing: % answering "Very happy" (GSS, right series) vs % rating current life 7–10 on a 0–10 scale (Gallup, left series). Both series plotted on a common y-axis; the gap reflects the different thresholds each question sets.](output/us_very_happy_vs_gallup.png)
+
+The gap between the two series is structural: "very happy" is a demanding response, while rating current life 7 out of 10 is a lower bar, which is why the Gallup series runs 30 percentage points higher. But both decline over the period of overlap, and both show the same COVID shock. The GSS series is particularly striking: the share of Americans calling themselves "very happy" dropped from about 32% in 2018 to 19% in 2021 — a collapse of 13 percentage points in a single survey cycle. By 2024 it had recovered only to 23%, still far below any pre-pandemic reading.
+
+What's notable is that the Gallup series, measuring a lower threshold, shows a smaller absolute decline. When standards drop, a harder question is more sensitive to the change than an easier one. The "very happy" bar apparently captures something that a moderate life rating does not.
+
+## Future optimism: a longer-running collapse
+
+If declining current happiness could be explained by a transient shock — COVID, inflation, polarization — we might expect to see optimism about the future holding up better. It hasn't.
+
+![Share of Americans optimistic about the future: % agreeing their standard of living will improve (GSS goodlife, right axis) vs % rating anticipated life in 5 years at 8–10 (Gallup, left axis). Dual y-axis; both series are percentages.](output/us_goodlife_vs_gallup_future.png)
+
+The GSS `goodlife` question — whether respondents agree that their standard of living will improve — has been asked intermittently since 1987. In 1987, 73% agreed. By 2000, at the peak of the dot-com boom, that had risen to 78%. Then it fell. By 2008 it was below 60%, and it has continued declining since, reaching 45% in 2024 — a new low.
+
+The Gallup series, which asks whether respondents expect their life in five years to rate 8 or above, tells the same story over a shorter window. Future optimism peaked around 2016–2017 at about 69%, fell sharply through 2022, and in 2025 hit a record low of 59%.
+
+The combination matters. Americans are not just less happy today than they used to be — they are also less confident that tomorrow will be better. That combination, declining present satisfaction alongside declining future expectations, is harder to explain away as noise or measurement artifact.
+
+## What's driving this?
+
+This post documents the trends rather than explaining them. A complete account would need to grapple with a range of factors: rising economic insecurity, declining social trust, increased polarization, social media, changes in family structure, and the long shadow of the opioid crisis, among others. These forces are not independent, and disentangling their contributions would require more than trend charts.
+
+What the data do establish is that the decline is:
+
+- **Broad**: it shows up across multiple surveys, multiple question wordings, and both evaluative (life rating) and hedonic (happy/not happy) measures.
+- **Long-running**: the trend in GSS general happiness predates COVID by decades, even if COVID represented an acute shock.
+- **Not yet reversed**: as of the most recent data, neither current satisfaction nor future optimism has returned to pre-COVID levels, let alone to levels from the 1990s or early 2000s.
+- **Accompanied by declining optimism**: Americans aren't just unhappy; they don't expect to feel better soon.
+
+That last point may be the most sobering. A temporary dip in happiness, followed by an expectation of recovery, would look very different from what the data show.
+
+---
+
+*Data: General Social Survey, NORC at the University of Chicago, 1972–2024 (survey weights wtssps applied throughout); World Happiness Report 2026, Figure 2.1; Gallup/Wellbeing Index, 2009–2025. Code available at [github.com](https://github.com).*
