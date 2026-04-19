@@ -1,6 +1,6 @@
 # us-happiness-wellbeing-trends
 
-Code for the charts in [this post](#) on the long-run decline in US happiness and wellbeing, documented across multiple surveys and measures.
+Code for the charts in [this post](https://mattsclancy.github.io/2026/04/19/us-happiness-wellbeing-trends.html) on the long-run decline in US happiness and wellbeing, documented across multiple surveys and measures.
 
 ## Scripts
 
