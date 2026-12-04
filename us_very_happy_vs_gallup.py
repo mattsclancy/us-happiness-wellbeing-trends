@@ -10,11 +10,16 @@ Single y-axis chart comparing two measures of current life satisfaction:
        happiness question (1972–2024, wtssps-weighted counts from
        cross-tab)
 
-Both series are plotted as raw percentages on a shared axis. The gap
+  WVS/EVS (US, 1982–2017): share answering "very happy" (A008) and share
+  rating life satisfaction 7–10 on its 1–10 scale (A170). Survey-weighted;
+  1982 and 1990 from the European Values Study file (hollow markers).
+
+All series are plotted as raw percentages on a shared axis. The gap
 between them reflects the different thresholds each question sets for
 a "positive" rating.
 
 Data:  Data/gss_processed_excel.xls
+       Data/wvs_evs_us.csv
        Data/Among-U.S.-Adults-Anticipated-Life-in-5-Years-Slumps-to-Record-Low-in-2025-.csv
 Output: output/us_very_happy_vs_gallup.png
 """
@@ -25,12 +30,15 @@ import matplotlib.pyplot as plt
 
 OUT_DIR     = "output"
 GSS_PATH    = "Data/gss_processed_excel.xls"
+WVS_PATH    = "Data/wvs_evs_us.csv"
 GALLUP_PATH = "Data/Among-U.S.-Adults-Anticipated-Life-in-5-Years-Slumps-to-Record-Low-in-2025-.csv"
 
 os.makedirs(OUT_DIR, exist_ok=True)
 
 BLUE   = "#2c7bb6"   # GSS
 ORANGE = "#e08214"   # Gallup
+RED    = "#d7191c"   # WVS very happy (counterpart to GSS)
+PURPLE = "#6a3d9a"   # WVS life satisfaction 7–10 (counterpart to Gallup)
 
 # ---------------------------------------------------------------------------
 # 1. GSS % very happy
@@ -73,7 +81,13 @@ gallup = raw[["year", "current_7_10"]].dropna().sort_values("year").reset_index(
 print(f"  Gallup years: {int(gallup['year'].min())}–{int(gallup['year'].max())}")
 
 # ---------------------------------------------------------------------------
-# 3. Plot — shared y-axis
+# 3. WVS / EVS
+# ---------------------------------------------------------------------------
+
+wvs = pd.read_csv(WVS_PATH).sort_values("year")
+
+# ---------------------------------------------------------------------------
+# 4. Plot — shared y-axis
 # ---------------------------------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(11, 6))
@@ -92,6 +106,16 @@ ax.plot(
     zorder=3,
 )
 
+for col, color, label in [
+    ("share_ls_high", PURPLE, "World Values Survey: life satisfaction rated 7–10 (1–10 scale)"),
+    ("share_very_happy", RED, "World Values Survey: % 'Very happy'"),
+]:
+    ax.plot(wvs["year"], wvs[col], color=color, lw=2.2, zorder=3, label=label)
+    for src, face in [("WVS", color), ("EVS", "white")]:
+        pts = wvs[wvs["source"] == src]
+        ax.plot(pts["year"], pts[col], ls="none", marker="o", ms=5 if src == "EVS" else 4,
+                color=color, markerfacecolor=face, zorder=4)
+
 ax.axvline(x=2020, color="grey", lw=1.4, ls="--", alpha=0.5, zorder=2)
 
 ax.set_xlabel("Year", fontsize=12)
@@ -101,11 +125,12 @@ ax.set_title(
     fontsize=13, fontweight="bold",
 )
 
-all_vals = list(gallup["current_7_10"]) + list(gss["pct_very_happy"])
+all_vals = (list(gallup["current_7_10"]) + list(gss["pct_very_happy"])
+            + list(wvs["share_ls_high"]) + list(wvs["share_very_happy"]))
 ax.set_ylim(min(all_vals) - 3, max(all_vals) + 3)
 ax.set_xlim(gss["year"].min() - 1, max(gss["year"].max(), gallup["year"].max()) + 1)
 
-ax.legend(fontsize=9.5, framealpha=0.9)
+ax.legend(fontsize=9.5, framealpha=0.9, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
 ax.grid(axis="y", ls="--", alpha=0.4)
 
 plt.tight_layout()
